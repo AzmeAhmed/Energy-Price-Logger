@@ -1,22 +1,63 @@
+USE energy_db;
+
 INSERT INTO grid_zones (zone_name, region) VALUES
-('SE4', 'Malmö'),
-('SE3', 'Stockholm');
+('SE1', 'Norra Sverige'),
+('SE3', 'Mellansverige'),
+('SE4', 'Södra Sverige');
 
 INSERT INTO cities (city_name, zone_id) VALUES
-('Malmö', 1),
-('Stockholm', 2);
+('Luleå', 1),
+('Stockholm', 2),
+('Göteborg', 2),
+('Malmö', 3);
 
 INSERT INTO appliances (appliance_name, avg_wattage, category) VALUES
 ('Elbilsladdare', 11000, 'Transport'),
-('Bergvärmepump', 2500, 'Uppvärmning');
+('Bergvärmepump', 2500, 'Uppvärmning'),
+('Elbastu', 6000, 'Välmående'),
+('3D-skrivare', 300, 'Hobby & Tech'),
+('Speldator', 750, 'Elektronik'),
+('Uppvärmt spabad', 3500, 'Utomhus');
 
 INSERT INTO energy_logs (log_date, energy_kwh, city_id, appliance_id) VALUES
 ('2026-11-30 08:00:00', 8.50, 1, 1),
-('2026-11-30 09:00:00', 4.20, 2, 2);
+('2026-11-30 09:00:00', 4.20, 2, 2),
+('2026-11-28 07:30:00', 18.50, 1, 1),
+('2026-11-28 09:00:00', 12.40, 1, 2),
+('2026-11-28 18:15:00', 9.00, 1, 3),
+('2026-11-28 20:00:00', 1.85, 2, 5),
+('2026-11-28 22:30:00', 22.10, 4, 1),
+('2026-11-29 06:45:00', 8.20, 2, 2),
+('2026-11-29 10:15:00', 1.20, 3, 4),
+('2026-11-29 14:00:00', 14.50, 3, 6),
+('2026-11-29 17:30:00', 19.80, 2, 1),
+('2026-11-29 19:45:00', 7.50, 1, 3),
+('2026-11-29 21:00:00', 2.40, 4, 5),
+('2026-11-30 08:00:00', 15.20, 4, 1),
+('2026-11-30 09:30:00', 11.10, 1, 2),
+('2026-11-30 13:20:00', 0.95, 2, 4),
+('2026-11-30 16:45:00', 12.80, 3, 6),
+('2026-11-30 20:15:00', 3.10, 3, 5),
+('2026-12-01 07:00:00', 24.00, 1, 1),
+('2026-12-01 11:30:00', 6.40, 4, 2),
+('2026-12-01 18:00:00', 10.50, 2, 6),
+('2026-12-01 22:00:00', 1.60, 1, 4);
 
 INSERT INTO users (username, email) VALUES
-('test_user', 'user@example.com');
+('test_user', 'user@example.com'),
+('Nasser Ali', 'nasser@energy.se'),
+('Kristoffer Holm', 'kristoffer@energy.se'),
+('Chloe Dubois', 'chloe@energy.se'),
+('Layla Mansour', 'layla@energy.se');
 
 INSERT INTO user_appliances (user_id, appliance_id) VALUES
 (1, 1),
-(1, 2);
+(1, 2),
+(2, 5),
+(3, 1),
+(4, 6),
+(4, 3),
+(5, 4),
+(5, 3),
+(5, 2);
+
