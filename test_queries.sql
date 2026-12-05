@@ -19,4 +19,13 @@ SET avg_wattage = 950
 WHERE appliance_name = 'gaming computer';
 
 DELETE FROM appliances 
-WHERE appliance_name ='gaming computer';
+WHERE appliance_name = 'gaming computer';
+
+SELECT log_id, log_date, city_id, energy_kwh
+FROM energy_logs
+WHERE energy_kwh >= 10
+  AND log_date LIKE '2026-11%'
+ORDER BY energy_kwh DESC
+LIMIT 5 OFFSET 0;
+
+ 
