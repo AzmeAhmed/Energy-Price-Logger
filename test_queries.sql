@@ -28,4 +28,16 @@ WHERE energy_kwh >= 10
 ORDER BY energy_kwh DESC
 LIMIT 5 OFFSET 0;
 
+SELECT 
+    c.city_name,
+    COUNT(e.log_id) AS total_logs,
+    SUM(e.energy_kwh) AS total_kwh,
+    AVG(e.energy_kwh) AS avg_kwh
+    
+FROM energy_logs e
+JOIN cities c ON e.city_id = c.city_id
+GROUP BY c.city_id, c.city_name
+HAVING SUM(e.energy_kwh) > 30
+ORDER BY total_kwh DESC;
+
  
