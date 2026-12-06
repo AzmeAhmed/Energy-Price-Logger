@@ -40,4 +40,25 @@ GROUP BY c.city_id, c.city_name
 HAVING SUM(e.energy_kwh) > 30
 ORDER BY total_kwh DESC;
 
+CREATE OR REPLACE VIEW v_energy_summary AS
+SELECT 
+    e.log_id,
+    e.log_date,
+    g.zone_name,
+    c.city_name,
+    a.appliance_name,
+    a.category,
+    e.energy_kwh,
+    CASE 
+        WHEN e.energy_kwh >= 15.0 THEN 'High'
+        WHEN e.energy_kwh >= 5.0 THEN 'Medium'
+        ELSE 'Low'
+    END AS consumption_level
+FROM energy_logs e
+JOIN cities c ON e.city_id = c.city_id
+JOIN grid_zones g ON c.zone_id = g.zone_id
+JOIN appliances a ON e.appliance_id = a.appliance_id;
+
+SELECT * FROM v_energy_summary LIMIT 10;
+
  
