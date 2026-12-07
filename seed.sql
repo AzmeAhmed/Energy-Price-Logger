@@ -1,9 +1,9 @@
 USE energy_db;
 
 INSERT INTO grid_zones (zone_name, region) VALUES
-('SE1', 'Norra Sverige'),
-('SE3', 'Mellansverige'),
-('SE4', 'Södra Sverige');
+('SE1', 'Northern Sweden'),
+('SE3', 'Central Sweden'),
+('SE4', 'Southern Sweden');
 
 INSERT INTO cities (city_name, zone_id) VALUES
 ('Luleå', 1),
@@ -12,12 +12,12 @@ INSERT INTO cities (city_name, zone_id) VALUES
 ('Malmö', 3);
 
 INSERT INTO appliances (appliance_name, avg_wattage, category) VALUES
-('Elbilsladdare', 11000, 'Transport'),
-('Bergvärmepump', 2500, 'Uppvärmning'),
-('Elbastu', 6000, 'Välmående'),
-('3D-skrivare', 300, 'Hobby & Tech'),
-('Speldator', 750, 'Elektronik'),
-('Uppvärmt spabad', 3500, 'Utomhus');
+('EV Charger', 11000, 'Transport'),
+('Geothermal Heat Pump', 2500, 'Heating'),
+('Electric Sauna', 6000, 'Wellness'),
+('3D Printer', 300, 'Hobby & Tech'),
+('Gaming Computer', 750, 'Electronics'),
+('Heated Hot Tub', 3500, 'Outdoor');
 
 INSERT INTO energy_logs (log_date, energy_kwh, city_id, appliance_id) VALUES
 ('2026-11-30 08:00:00', 8.50, 1, 1),
@@ -60,4 +60,3 @@ INSERT INTO user_appliances (user_id, appliance_id) VALUES
 (5, 4),
 (5, 3),
 (5, 2);
-
