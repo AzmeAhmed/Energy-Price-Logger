@@ -1,5 +1,4 @@
-DROP DATABASE IF EXISTS energy_db;
-CREATE DATABASE energy_db;
+CREATE DATABASE IF NOT EXISTS energy_db;
 USE energy_db;
 
 CREATE TABLE grid_zones (
