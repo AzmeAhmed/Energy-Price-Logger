@@ -47,7 +47,6 @@ HAVING SUM(e.energy_kwh) > 30
 ORDER BY total_kwh DESC;
 
 -- View that combines the main tables and labels usage as Low, Medium, or High
-
 CREATE OR REPLACE VIEW v_energy_summary AS
 SELECT 
     e.log_id,
